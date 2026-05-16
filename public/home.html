@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Login Selection</title>
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: "Segoe UI", sans-serif;
+    }
+
+    body {
+      height: 100vh;
+      background: linear-gradient(135deg, #1e3c72, #2a5298);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      color: white;
+    }
+
+    .wrapper {
+      display: flex;
+      width: 800px;
+      height: 450px;
+      border-radius: 20px;
+      overflow: hidden;
+      box-shadow: 0 20px 40px rgba(0,0,0,0.4);
+      background: rgba(255,255,255,0.1);
+      backdrop-filter: blur(15px);
+    }
+
+    /* LEFT SIDE */
+    .left {
+      flex: 1;
+      padding: 40px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+
+    .left h1 {
+      font-size: 36px;
+      margin-bottom: 10px;
+    }
+
+    .left p {
+      font-size: 16px;
+      opacity: 0.8;
+    }
+
+    /* RIGHT SIDE */
+    .right {
+      flex: 1;
+      background: white;
+      color: #333;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding: 40px;
+    }
+
+    .right h2 {
+      margin-bottom: 30px;
+      text-align: center;
+    }
+
+    .btn {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      padding: 14px;
+      margin: 10px 0;
+      border: none;
+      border-radius: 10px;
+      font-size: 16px;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    .admin-btn {
+      background: #3498db;
+      color: white;
+    }
+
+    .admin-btn:hover {
+      background: #2980b9;
+      transform: translateY(-2px);
+    }
+
+    .faculty-btn {
+      background: #2ecc71;
+      color: white;
+    }
+
+    .faculty-btn:hover {
+      background: #27ae60;
+      transform: translateY(-2px);
+    }
+
+    /* ICON STYLE */
+    .btn span {
+      font-size: 18px;
+    }
+
+  </style>
+</head>
+
+<body>
+
+  <div class="wrapper">
+
+    <!-- LEFT -->
+    <div class="left">
+      <h1>Time Table System</h1>
+      <p>Manage schedules, generate timetables, and organize academic planning efficiently.</p>
+    </div>
+
+    <!-- RIGHT -->
+    <div class="right">
+      <h2>Select Login</h2>
+
+      <button class="btn admin-btn" onclick="goAdmin()">
+        <span>👨‍💼</span> Admin Login
+      </button>
+
+      <button class="btn faculty-btn" onclick="goFaculty()">
+        <span>👩‍🏫</span> Faculty Login
+      </button>
+    </div>
+
+  </div>
+
+  <script>
+    function goAdmin() {
+      window.location.href = "/admin-login.html";
+    }
+
+    function goFaculty() {
+      window.location.href = "/login.html";
+    }
+  </script>
+
+</body>
+</html>

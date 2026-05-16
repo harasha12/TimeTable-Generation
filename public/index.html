@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Timetable Generator</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.9.2/html2pdf.bundle.min.js"></script>
+</head>
+
+<body>
+
+<div class="topbar">
+  <h2>📅 Timetable System</h2>
+  <span id="welcomeText">Welcome, User</span>
+</div>
+
+<div class="container">
+
+  <!-- 🔹 FORM CARD -->
+  <div class="card">
+    <h3>Setup Details</h3>
+
+    <div class="grid">
+      <div>
+        <label>Branch</label>
+        <select id="branch">
+          <option>CSE</option>
+          <option>ECE</option>
+          <option>CIVIL</option>
+          <option>MECH</option>
+          <option>EEE</option>
+          <option>CSC</option>
+          <option>AIML</option>
+          <option>AIDS</option>
+        </select>
+      </div>
+
+      <div>
+        <label>Year</label>
+        <select id="year">
+          <option>1</option><option>2</option>
+          <option>3</option><option>4</option>
+        </select>
+      </div>
+
+      <div>
+        <label>Section</label>
+        <input id="section" placeholder="A">
+      </div>
+
+      <div>
+        <label>Semester</label>
+        <select id="semester">
+          <option>1</option>
+          <option>2</option>
+        </select>
+      </div>
+
+      <div>
+        <label>Academic Year</label>
+        <input id="academicYear" placeholder="2025-26">
+      </div>
+    </div>
+
+    <button class="primary-btn" onclick="addSubject()">+ Add Subject</button>
+  </div>
+
+  <!-- 🔹 SUBJECTS -->
+  <div id="subjects" class="card"></div>
+
+  <!-- 🔹 ACTION BUTTONS -->
+  <div class="actions">
+    <button class="generate" onclick="generate()">Generate</button>
+    <button class="regen" onclick="regenerate()">Regenerate 🔁</button>
+    <button class="save" onclick="saveToDB()">Save 💾</button>
+    <button class="load" onclick="loadMyTimetable()">My Timetable 📅</button>
+    <button class="reset" onclick="resetTable()">Reset ❌</button>
+  </div>
+
+  <!-- 🔹 NAVIGATION -->
+  <div class="controls">
+    <button onclick="showPrevious()">⬅ Previous</button>
+    <button onclick="showNext()">Next ➡</button>
+    <button onclick="downloadPDF()">Download 📥</button>
+    <button onclick="logout()">Logout 🚪</button>
+  </div>
+
+  <!-- 🔹 OUTPUT -->
+  <div id="pdfContent" class="card">
+    <div id="timetable"></div>
+    <div id="facultyList" style="margin-top:20px;"></div>
+  </div>
+
+  <p id="statusText"></p>
+
+</div>
+
+<script src="script.js"></script>
+
+</body>
+</html>
